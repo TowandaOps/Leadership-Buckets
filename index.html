@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Buckets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f0e6;
+      --panel: rgba(255, 251, 245, 0.92);
+      --panel-strong: #fffdf9;
+      --ink: #1f2a22;
+      --muted: #667468;
+      --line: rgba(95, 124, 104, 0.14);
+      --accent: #c35d3f;
+      --accent-strong: #91381f;
+      --accent-soft: rgba(195, 93, 63, 0.12);
+      --sage: #607a67;
+      --sage-soft: rgba(96, 122, 103, 0.1);
+      --gold: #c4943e;
+      --gold-soft: rgba(196, 148, 62, 0.14);
+      --shadow: 0 20px 48px rgba(57, 40, 14, 0.08);
+      --font-body: clamp(14px, 0.2vw + 13px, 15px);
+      --font-label: clamp(11px, 0.18vw + 10px, 12px);
+      --font-ui: clamp(12px, 0.22vw + 11px, 14px);
+      --font-title: clamp(18px, 0.6vw + 15px, 24px);
+      --font-display: clamp(24px, 1.2vw + 18px, 36px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(195, 93, 63, 0.14), transparent 24%),
+        radial-gradient(circle at top right, rgba(96, 122, 103, 0.18), transparent 28%),
+        linear-gradient(180deg, #fbf5eb 0%, #f4ecdf 100%);
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      font-size: var(--font-body);
+      line-height: 1.45;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      padding: clamp(8px, 0.8vw, 16px);
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+
+    .app {
+      width: min(1640px, 100%);
+      max-width: 1640px;
+      margin: 0 auto;
+      display: grid;
+      gap: clamp(8px, 0.7vw, 12px);
+      height: calc(100dvh - 16px);
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+
+    .hero,
+    .panel {
+      width: 100%;
+      min-width: 0;
+      border-radius: clamp(14px, 1.2vw, 22px);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero {
+      padding: 12px 16px;
+    }
+
+    .hero::after {
+      display: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.82);
+      color: var(--accent-strong);
+      font-size: var(--font-label);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: var(--font-display);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      max-width: none;
+    }
+
+    .hero-copy {
+      max-width: 64ch;
+      color: var(--muted);
+      font-size: var(--font-ui);
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat {
+      min-width: 150px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: var(--font-label);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(18px, 0.6vw + 15px, 22px);
+      font-weight: 800;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-main {
+      min-width: 0;
+    }
+
+    .hero-side {
+      display: flex;
+      justify-content: flex-end;
+      align-self: flex-start;
+      min-width: 0;
+    }
+
+    .stats.compact {
+      margin-top: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      align-content: start;
+    }
+
+    .stats.compact .stat {
+      min-width: 0;
+      padding: 8px 10px;
+    }
+
+    .stats.compact .stat-value {
+      font-size: clamp(18px, 1.8vw, 24px);
+    }
+
+    .stats.compact .stat-label {
+      font-size: 10px;
+    }
+
+    @media (max-width: 1180px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-side {
+        justify-content: flex-start;
+      }
+
+      .stats.compact {
+        grid-template-columns: repeat(3, minmax(110px, 1fr));
+      }
+
+      .panel {
+        padding: 12px;
+      }
+
+      .panel-head {
+        margin-bottom: 8px;
+        gap: 8px;
+      }
+
+      .panel-title {
+        font-size: 1.15rem;
+      }
+
+      table {
+        min-width: 820px;
+      }
+
+      th.task-col {
+        min-width: 235px;
+      }
+
+      th.person-col {
+        font-size: 10px;
+      }
+
+      .filters {
+        grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+        max-height: none;
+        padding: 8px 10px;
+      }
+
+      .filter-option {
+        min-height: 22px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-side {
+        justify-content: flex-start;
+      }
+
+      .stats.compact {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+
+      .filter-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        max-height: none;
+      }
+    }
+
+    @media (max-height: 860px) {
+      .hero {
+        padding: 10px 12px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+        gap: 8px;
+      }
+
+      h1 {
+        font-size: clamp(1.05rem, 1.5vw, 1.7rem);
+        margin: 4px 0 2px;
+      }
+
+      .hero-copy {
+        display: none;
+      }
+
+      .stats {
+        margin-top: 6px;
+      }
+
+      .stats.compact {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .stats.compact .stat {
+        padding: 6px 8px;
+      }
+
+      .stats.compact .stat-label {
+        font-size: 9px;
+      }
+
+      .stats.compact .stat-value {
+        font-size: 17px;
+      }
+
+      .panel {
+        padding: 10px;
+      }
+
+      .panel-head {
+        margin-bottom: 6px;
+      }
+
+      .filter-groups {
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .filters {
+        max-height: none;
+        padding: 6px 8px;
+        gap: 4px 8px;
+      }
+
+      .filter-option {
+        min-height: 20px;
+        font-size: 10px;
+      }
+
+      .matrix-shell {
+        height: 100%;
+      }
+    }
+
+    .panel {
+      padding: 14px;
+      min-height: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-head > div,
+    .controls,
+    .status-row,
+    .filter-group,
+    .matrix-panel,
+    .matrix-shell {
+      min-width: 0;
+    }
+
+    .panel-title {
+      font-family: "Fraunces", serif;
+      font-size: var(--font-title);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .panel-subtitle {
+      color: var(--muted);
+      font-size: var(--font-ui);
+      line-height: 1.4;
+    }
+
+    .filter-groups {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .filter-group {
+      min-width: 0;
+    }
+
+    .filter-group .panel-subtitle {
+      margin-bottom: 6px;
+    }
+
+    .filter-panel-body {
+      display: grid;
+      gap: 8px;
+    }
+
+    .filter-panel-body.is-collapsed {
+      display: none;
+    }
+
+    .toggle-btn {
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.9);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--font-ui);
+      font-weight: 600;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+
+    .toggle-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(195, 93, 63, 0.24);
+      background: #fff;
+    }
+
+    .search-wrap {
+      margin-top: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(96, 122, 103, 0.16);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.9);
+      color: var(--ink);
+      font: inherit;
+      font-size: var(--font-ui);
+    }
+
+    .search-input:focus {
+      outline: 2px solid rgba(195, 93, 63, 0.18);
+      outline-offset: 1px;
+      border-color: rgba(195, 93, 63, 0.28);
+    }
+
+    .controls,
+    .status-row,
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+      gap: 4px 5px;
+      align-items: start;
+      justify-content: start;
+      padding: 8px 10px;
+      border: 1px solid rgba(96, 122, 103, 0.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.68);
+      max-height: none;
+      overflow: visible;
+    }
+
+    .pill,
+    .ghost-btn {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font: inherit;
+    }
+
+    .ghost-btn {
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.9);
+      color: var(--ink);
+      border-color: var(--line);
+      cursor: pointer;
+      font-size: var(--font-ui);
+      font-weight: 600;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+
+    .ghost-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(195, 93, 63, 0.24);
+      background: #fff;
+    }
+
+    .ghost-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+      transform: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      background: rgba(255,255,255,0.86);
+      border-color: var(--line);
+      font-size: var(--font-ui);
+      color: var(--muted);
+    }
+
+    .pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 4px rgba(96, 122, 103, 0.16);
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 22px;
+      padding: 2px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: var(--font-ui);
+      font-weight: 600;
+      line-height: 1.35;
+      transition: color 140ms ease;
+    }
+
+    .filter-option:hover {
+      color: var(--accent-strong);
+    }
+
+    .filter-option.active {
+      color: var(--accent-strong);
+    }
+
+    .filter-checkbox {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .filter-label {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .legend {
+      color: var(--muted);
+      font-size: var(--font-label);
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.8);
+      border: 1px solid var(--line);
+    }
+
+    @media print {
+      body {
+        overflow: visible;
+        padding: 0;
+        background: #fff;
+      }
+
+      .hero,
+      .panel:not(.matrix-panel) {
+        display: none !important;
+      }
+
+      .matrix-panel {
+        border: 0;
+        box-shadow: none;
+        background: #fff;
+      }
+
+      .matrix-shell {
+        overflow: visible;
+        height: auto;
+      }
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      background: var(--sage-soft);
+      border: 1px solid rgba(96, 122, 103, 0.28);
+    }
+
+    .legend-swatch.active {
+      background: rgba(96, 122, 103, 0.24);
+      border-color: rgba(96, 122, 103, 0.48);
+    }
+
+    .matrix-shell {
+      overflow-x: auto;
+      overflow-y: auto;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--panel-strong);
+      -webkit-overflow-scrolling: touch;
+      height: 100%;
+      min-height: 0;
+      overscroll-behavior: contain;
+    }
+
+    table {
+      --category-col-width: 88px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 780px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #fdf9f1;
+      box-shadow: inset 0 -1px 0 rgba(96, 122, 103, 0.12);
+    }
+
+    th,
+    td {
+      padding: 10px 9px;
+      border-bottom: 1px solid rgba(96, 122, 103, 0.12);
+      border-right: 1px solid rgba(96, 122, 103, 0.08);
+      vertical-align: middle;
+    }
+
+    tbody td {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    th.category-col,
+    td.category-cell {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+    }
+
+    th.task-col,
+    td.task-cell {
+      position: sticky;
+      left: var(--category-col-width);
+      z-index: 4;
+    }
+
+    thead th.category-col,
+    thead th.task-col {
+      z-index: 7;
+    }
+
+    th.category-col {
+      width: var(--category-col-width);
+      min-width: var(--category-col-width);
+      text-align: center;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #fffaf2;
+      box-shadow: 1px 0 0 rgba(96, 122, 103, 0.08);
+    }
+
+    th.task-col {
+      min-width: 220px;
+      width: 200px;
+      max-width: 200px;
+      text-align: left;
+      background: #fffaf2;
+      box-shadow: 1px 0 0 rgba(96, 122, 103, 0.08);
+    }
+
+    th.person-col {
+      width: var(--person-col-width, 132px);
+      min-width: var(--person-col-width, 132px);
+      text-align: center;
+      font-size: clamp(13px, 0.25vw + 12px, 15px);
+      color: #000;
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+
+    .person-button {
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+    }
+
+    .person-button.active {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    tbody tr {
+      transition: opacity 160ms ease, background 160ms ease;
+    }
+
+    tbody tr.row-dim {
+      opacity: 1;
+    }
+
+    tbody tr.row-dim td:not(.task-cell) {
+      opacity: 0.36;
+    }
+
+    tbody tr.row-match {
+      background: linear-gradient(90deg, rgba(195, 93, 63, 0.10), rgba(195, 93, 63, 0.02));
+    }
+
+    tbody tr:hover {
+      background: rgba(96, 122, 103, 0.05);
+    }
+
+    .task-name {
+      font-size: clamp(14px, 0.18vw + 13px, 15px);
+      font-weight: 800;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .category-cell,
+    .task-cell,
+    .cell {
+      background: var(--category-cell-bg, transparent);
+      border-color: var(--category-border, rgba(96, 122, 103, 0.12));
+    }
+
+    .category-cell {
+      min-width: var(--category-col-width);
+      width: var(--category-col-width);
+      padding: 0;
+      background: var(--category-bg);
+      vertical-align: middle;
+      text-align: center;
+      overflow: hidden;
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      box-shadow: 1px 0 0 rgba(96, 122, 103, 0.08);
+    }
+
+    .category-rotated {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #17211d;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .category-cell.category-tight .category-rotated {
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      padding: 8px 0;
+    }
+
+    .category-cell.category-tighter .category-rotated {
+      font-size: 11px;
+      letter-spacing: 0;
+      padding: 6px 8px;
+      writing-mode: horizontal-tb;
+      transform: none;
+      text-align: center;
+    }
+
+    .category-cell.category-long .category-rotated {
+      font-size: 12px;
+      letter-spacing: 0;
+      padding: 6px 0;
+    }
+
+    .category-cell.category-long.category-tight .category-rotated {
+      font-size: 10px;
+    }
+
+    .category-cell.category-long.category-tighter .category-rotated {
+      font-size: 9px;
+    }
+
+    .task-cell {
+      width: 200px;
+      max-width: 200px;
+      background: var(--category-task-bg, #fffaf2);
+      z-index: 4;
+      box-shadow: 1px 0 0 rgba(96, 122, 103, 0.08);
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: var(--font-label);
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(96, 122, 103, 0.08);
+      border: 1px solid rgba(96, 122, 103, 0.1);
+    }
+
+    .meta-tag.supervision {
+      background: var(--gold-soft);
+      border-color: rgba(196, 148, 62, 0.24);
+      color: #805d19;
+    }
+
+    .cell {
+      text-align: center;
+    }
+
+    .cell.is-owned {
+      background:
+        linear-gradient(0deg, rgba(255,255,255,0.08), rgba(255,255,255,0.08)),
+        var(--category-cell-bg, rgba(96, 122, 103, 0.08));
+    }
+
+    .cell.is-active-person {
+      background: #dcebdc;
+      box-shadow: none;
+    }
+
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #000;
+      color: transparent;
+      font-size: 0;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cell.is-active-person .mark {
+      background: #000;
+    }
+
+    .empty-state,
+    .error-card {
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .empty-title {
+      margin-bottom: 8px;
+      font-family: "Fraunces", serif;
+      font-size: 1.6rem;
+    }
+
+    .error-card {
+      border-radius: 18px;
+      background: rgba(195, 93, 63, 0.08);
+      border: 1px solid rgba(195, 93, 63, 0.16);
+      color: var(--accent-strong);
+    }
+
+    .footnote {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .matrix-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 12px;
+      }
+
+      .hero,
+      .panel {
+        padding: 14px;
+        border-radius: 18px;
+      }
+
+      .app {
+        gap: 12px;
+      }
+
+      .eyebrow {
+        font-size: var(--font-label);
+        padding: 7px 10px;
+      }
+
+      h1 {
+        font-size: clamp(1.45rem, 6vw, 2rem);
+        max-width: none;
+      }
+
+      .hero-copy {
+        font-size: var(--font-ui);
+        line-height: 1.55;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .hero-side {
+        justify-content: flex-start;
+      }
+
+      .stats.compact {
+        justify-content: flex-start;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 0;
+      }
+
+      .stats.compact .stat {
+        padding: 10px 12px;
+        border-radius: 14px;
+      }
+
+      .stats.compact .stat-label {
+        font-size: 10px;
+      }
+
+      .stats.compact .stat-value {
+        font-size: 22px;
+      }
+
+      .panel-head {
+        gap: 10px;
+      }
+
+      .panel-title {
+        font-size: clamp(1.2rem, 3.4vw, 1.45rem);
+      }
+
+      .panel-subtitle,
+      .footnote {
+        font-size: var(--font-ui);
+      }
+
+      .controls,
+      .status-row {
+        width: 100%;
+      }
+
+      .controls .ghost-btn {
+        flex: 1 1 0;
+        text-align: center;
+      }
+
+      .status-row {
+        gap: 8px;
+      }
+
+      .pill {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .filters {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        padding: 12px;
+        gap: 8px 12px;
+        max-height: none;
+      }
+
+      .filter-option {
+        min-height: 30px;
+        padding: 2px 0;
+      }
+
+      .legend {
+        width: 100%;
+        gap: 8px;
+      }
+
+      .legend-chip {
+        width: 100%;
+        justify-content: center;
+      }
+
+      table {
+        --category-col-width: 68px;
+        min-width: 760px;
+      }
+
+      .matrix-shell {
+        max-height: 62vh;
+      }
+
+      th.category-col,
+      td.category-cell {
+        width: 68px;
+        min-width: 68px;
+      }
+
+      th.task-col {
+        min-width: 220px;
+      }
+
+      th,
+      td {
+        padding: 12px 10px;
+      }
+
+      th.person-col {
+        min-width: 92px;
+        font-size: 12px;
+      }
+
+      .task-name {
+        font-size: 14px;
+      }
+
+      .category-rotated {
+        font-size: 14px;
+      }
+
+      .category-cell.category-tight .category-rotated {
+        font-size: 12px;
+      }
+
+      .category-cell.category-tighter .category-rotated {
+        font-size: 12px;
+        padding: 4px 6px;
+        writing-mode: horizontal-tb;
+        transform: none;
+      }
+
+      .category-cell.category-long .category-rotated {
+        font-size: 11px;
+      }
+
+      .category-cell.category-long.category-tight .category-rotated,
+      .category-cell.category-long.category-tighter .category-rotated {
+        font-size: 10px;
+      }
+
+      .task-meta {
+        gap: 6px;
+        font-size: 11px;
+      }
+
+      .meta-tag {
+        padding: 5px 8px;
+      }
+
+      .mark {
+        width: 24px;
+        height: 24px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .filter-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .stats.compact {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        --category-col-width: 68px;
+        min-width: 680px;
+      }
+
+      .matrix-shell {
+        max-height: 58vh;
+      }
+
+      th.task-col {
+        min-width: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <h1>Camp Towanda - Leadership Responsibilities</h1>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Filters</div>
+          <div class="panel-subtitle">Filter the matrix by one or more people, one or more catagories, or both.</div>
+        </div>
+        <div class="controls">
+          <button class="toggle-btn" id="toggleFiltersBtn" type="button">Collapse Filters</button>
+          <button class="ghost-btn" id="clearFilterBtn">Clear Filter</button>
+          <button class="ghost-btn" id="refreshBtn">Refresh Now</button>
+        </div>
+      </div>
+      <div class="filter-panel-body" id="filterPanelBody">
+        <div class="status-row">
+          <span class="pill">
+            <span class="pill-dot" id="statusDot"></span>
+            <span id="syncStatus">Waiting for first sync</span>
+          </span>
+          <span class="pill" id="lastUpdated">Not synced yet</span>
+        </div>
+        <div class="search-wrap">
+          <input class="search-input" id="taskSearchInput" type="search" placeholder="Search tasks" />
+        </div>
+        <div class="filter-groups">
+          <div class="filter-group">
+            <div class="panel-subtitle">People</div>
+            <div class="filters" id="peopleFilter"></div>
+          </div>
+          <div class="filter-group">
+            <div class="panel-subtitle">Catagory</div>
+            <div class="filters" id="categoryFilter"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel matrix-panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Responsibility Matrix</div>
+          <div class="panel-subtitle">Tasks are rows. People are columns. Any marked cell means responsibility.</div>
+        </div>
+        <div class="controls">
+          <button class="ghost-btn" id="exportPdfBtn" type="button">Export PDF</button>
+          <button class="ghost-btn" id="exportAllPdfBtn" type="button">Export All</button>
+        </div>
+        <div class="legend">
+          <span class="legend-chip"><span class="legend-swatch"></span> Assigned task</span>
+          <span class="legend-chip"><span class="legend-swatch active"></span> Selected person</span>
+        </div>
+      </div>
+      <div class="matrix-shell" id="matrixMount"></div>
+      <p class="footnote">
+        Expected sheet format: a required <strong>Task</strong> column, optional <strong>Catagory</strong> or <strong>Category</strong>, <strong>Type</strong>,
+        and <strong>Notes</strong> columns, then one column per person. Use <strong>X</strong>, <strong>Yes</strong>, <strong>TRUE</strong>,
+        or <strong>1</strong> to mark ownership.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const MATRIX_CONFIG = {
+      csvUrl: "https://docs.google.com/spreadsheets/d/1kf2O9n5ldRzHZIOuSbVH7WgiFYFxijYFSTwn7SgQbh4/gviz/tq?tqx=out:csv&gid=0",
+      refreshMs: 30000
+    };
+
+    const RESERVED_HEADERS = new Set(["task", "category", "catagory", "type", "notes"]);
+    const POSITIVE_MARKERS = new Set(["x", "yes", "true", "1", "owner", "lead"]);
+
+    const state = {
+      rows: [],
+      people: [],
+      categories: [],
+      manualPeople: [],
+      activePeople: [],
+      activeCategories: [],
+      taskSearch: "",
+      filtersCollapsed: false,
+      lastUpdatedAt: null,
+      isLoading: false,
+      error: null
+    };
+
+    const peopleCountEl = document.getElementById("peopleCount");
+    const taskCountEl = document.getElementById("taskCount");
+    const assignmentCountEl = document.getElementById("assignmentCount");
+    const peopleFilterEl = document.getElementById("peopleFilter");
+    const categoryFilterEl = document.getElementById("categoryFilter");
+    const matrixMountEl = document.getElementById("matrixMount");
+    const syncStatusEl = document.getElementById("syncStatus");
+    const lastUpdatedEl = document.getElementById("lastUpdated");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const clearFilterBtn = document.getElementById("clearFilterBtn");
+    const toggleFiltersBtn = document.getElementById("toggleFiltersBtn");
+    const filterPanelBody = document.getElementById("filterPanelBody");
+    const taskSearchInput = document.getElementById("taskSearchInput");
+    const exportPdfBtn = document.getElementById("exportPdfBtn");
+    const exportAllPdfBtn = document.getElementById("exportAllPdfBtn");
+    const statusDot = document.getElementById("statusDot");
+
+    clearFilterBtn.addEventListener("click", () => {
+      state.manualPeople = [];
+      state.activePeople = [];
+      state.activeCategories = [];
+      state.taskSearch = "";
+      if (taskSearchInput) taskSearchInput.value = "";
+      render();
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      loadSheetData(true);
+    });
+
+    toggleFiltersBtn.addEventListener("click", () => {
+      state.filtersCollapsed = !state.filtersCollapsed;
+      render();
+    });
+
+    taskSearchInput.addEventListener("input", event => {
+      state.taskSearch = event.target.value.trim().toLowerCase();
+      render();
+    });
+
+    exportPdfBtn.addEventListener("click", () => {
+      exportCurrentMatrixPdf();
+    });
+
+    exportAllPdfBtn.addEventListener("click", () => {
+      exportAllPeoplePdf();
+    });
+
+    async function loadSheetData(isManual = false) {
+      state.isLoading = true;
+      state.error = null;
+      renderStatus(isManual ? "Refreshing from Google Sheets..." : "Syncing with Google Sheets...");
+      render();
+
+      try {
+        const response = await fetch(withCacheBust(MATRIX_CONFIG.csvUrl), { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error("Google Sheet could not be loaded. Confirm the sheet is shared as Viewer or published as CSV.");
+        }
+
+        const csvText = await response.text();
+        const parsed = parseCsv(csvText);
+        const normalized = normalizeMatrix(parsed);
+
+        state.rows = normalized.rows;
+        state.people = normalized.people;
+        state.categories = normalized.categories;
+        state.lastUpdatedAt = new Date();
+        state.error = null;
+
+        state.manualPeople = state.manualPeople.filter(person => state.people.includes(person));
+        state.activeCategories = state.activeCategories.filter(category => state.categories.includes(category));
+        state.activePeople = [...state.manualPeople];
+
+        renderStatus("Live sync connected");
+      } catch (error) {
+        console.error("[SummerBuckets]", error);
+        state.error = error.message || "Unable to load the Google Sheet.";
+        renderStatus("Sync failed");
+      } finally {
+        state.isLoading = false;
+        render();
+      }
+    }
+
+    function withCacheBust(url) {
+      const separator = url.includes("?") ? "&" : "?";
+      return `${url}${separator}_ts=${Date.now()}`;
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let value = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i += 1) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && next === '"') {
+            value += '"';
+            i += 1;
+          } else {
+            inQuotes = !inQuotes;
+          }
+          continue;
+        }
+
+        if (char === "," && !inQuotes) {
+          row.push(value);
+          value = "";
+          continue;
+        }
+
+        if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (char === "\r" && next === "\n") {
+            i += 1;
+          }
+          row.push(value);
+          if (row.some(cell => cell.trim() !== "")) {
+            rows.push(row);
+          }
+          row = [];
+          value = "";
+          continue;
+        }
+
+        value += char;
+      }
+
+      row.push(value);
+      if (row.some(cell => cell.trim() !== "")) {
+        rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function normalizeMatrix(parsedRows) {
+      if (!parsedRows.length) {
+        return { people: [], categories: [], rows: [] };
+      }
+
+      const headers = parsedRows[0].map(cell => cell.trim());
+      const lowerHeaders = headers.map(header => header.toLowerCase());
+      const taskIndex = lowerHeaders.indexOf("task");
+      const categoryIndex = lowerHeaders.indexOf("catagory") >= 0
+        ? lowerHeaders.indexOf("catagory")
+        : lowerHeaders.indexOf("category");
+      const typeIndex = lowerHeaders.indexOf("type");
+      const notesIndex = lowerHeaders.indexOf("notes");
+
+      if (taskIndex === -1) {
+        throw new Error('The sheet needs a "Task" column.');
+      }
+
+      const people = headers
+        .filter((header, index) => header && !RESERVED_HEADERS.has(lowerHeaders[index]))
+        .sort((a, b) => a.localeCompare(b));
+
+      const rows = parsedRows
+        .slice(1)
+        .map((cells, rowIndex) => {
+          const task = safeCell(cells[taskIndex]);
+          if (!task) return null;
+
+          const assignments = {};
+          let assignmentCount = 0;
+
+          people.forEach(person => {
+            const personIndex = headers.indexOf(person);
+            const marked = isPositiveMarker(safeCell(cells[personIndex]));
+            assignments[person] = marked;
+            if (marked) {
+              assignmentCount += 1;
+            }
+          });
+
+          return {
+            id: `${task}-${rowIndex}`,
+            task,
+            category: categoryIndex >= 0 ? safeCell(cells[categoryIndex]) : "",
+            type: typeIndex >= 0 ? safeCell(cells[typeIndex]) : "",
+            notes: notesIndex >= 0 ? safeCell(cells[notesIndex]) : "",
+            assignments,
+            assignmentCount
+          };
+        })
+        .filter(Boolean);
+
+      const categories = [...new Set(rows.map(row => getCategoryLabel(row)))].sort((a, b) => a.localeCompare(b));
+
+      return { people, categories, rows };
+    }
+
+    function safeCell(value) {
+      return (value || "").trim();
+    }
+
+    function isPositiveMarker(value) {
+      return POSITIVE_MARKERS.has(value.toLowerCase());
+    }
+
+    function render() {
+      renderStats();
+      renderFilters();
+      renderMatrix();
+      renderTimestamp();
+      refreshBtn.disabled = state.isLoading;
+      clearFilterBtn.disabled = state.activePeople.length === 0 && state.activeCategories.length === 0 && !state.taskSearch;
+      filterPanelBody.classList.toggle("is-collapsed", state.filtersCollapsed);
+      toggleFiltersBtn.textContent = state.filtersCollapsed ? "Expand Filters" : "Collapse Filters";
+      statusDot.style.background = state.error ? "var(--accent)" : "var(--sage)";
+      statusDot.style.boxShadow = state.error
+        ? "0 0 0 4px rgba(195, 93, 63, 0.16)"
+        : "0 0 0 4px rgba(96, 122, 103, 0.16)";
+    }
+
+    function renderStats() {
+      const assignments = state.rows.reduce((sum, row) => sum + row.assignmentCount, 0);
+      if (peopleCountEl) peopleCountEl.textContent = state.people.length;
+      if (taskCountEl) taskCountEl.textContent = state.rows.length;
+      if (assignmentCountEl) assignmentCountEl.textContent = assignments;
+    }
+
+    function renderFilters() {
+      const sortedPeople = [...state.people].sort((a, b) => a.localeCompare(b));
+      const sortedCategories = [...state.categories].sort((a, b) => a.localeCompare(b));
+
+      peopleFilterEl.innerHTML = sortedPeople.map(person => `
+        <label class="filter-option ${state.activePeople.includes(person) ? "active" : ""}">
+          <input
+            class="filter-checkbox"
+            type="checkbox"
+            data-person="${escapeHtml(person)}"
+            ${state.activePeople.includes(person) ? "checked" : ""}
+          />
+          <span class="filter-label">${escapeHtml(person)}</span>
+        </label>
+      `).join("");
+
+      categoryFilterEl.innerHTML = sortedCategories.map(category => `
+        <label class="filter-option ${state.activeCategories.includes(category) ? "active" : ""}">
+          <input
+            class="filter-checkbox"
+            type="checkbox"
+            data-category="${escapeHtml(category)}"
+            ${state.activeCategories.includes(category) ? "checked" : ""}
+          />
+          <span class="filter-label">${escapeHtml(category)}</span>
+        </label>
+      `).join("");
+
+      peopleFilterEl.querySelectorAll("[data-person]").forEach(button => {
+        button.addEventListener("change", () => {
+          const person = button.getAttribute("data-person");
+          state.manualPeople = state.manualPeople.includes(person)
+            ? state.manualPeople.filter(name => name !== person)
+            : [...state.manualPeople, person];
+          state.activePeople = [...state.manualPeople];
+          render();
+        });
+      });
+
+      categoryFilterEl.querySelectorAll("[data-category]").forEach(button => {
+        button.addEventListener("change", () => {
+          const category = button.getAttribute("data-category");
+          state.activeCategories = state.activeCategories.includes(category)
+            ? state.activeCategories.filter(name => name !== category)
+            : [...state.activeCategories, category];
+          render();
+        });
+      });
+    }
+
+    function renderMatrix() {
+      if (state.error) {
+        matrixMountEl.innerHTML = `<div class="error-card">${escapeHtml(state.error)}</div>`;
+        return;
+      }
+
+      if (!state.rows.length || !state.people.length) {
+        matrixMountEl.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-title">Waiting for matrix data</div>
+            <div>Once the Google Sheet is reachable, the responsibility grid will appear here.</div>
+          </div>
+        `;
+        return;
+      }
+
+      matrixMountEl.innerHTML = buildMatrixHtml();
+
+      matrixMountEl.querySelectorAll("[data-header-person]").forEach(button => {
+        button.addEventListener("click", () => {
+          const person = button.getAttribute("data-header-person");
+          state.manualPeople = state.manualPeople.includes(person)
+            ? state.manualPeople.filter(name => name !== person)
+            : [...state.manualPeople, person];
+          state.activePeople = [...state.manualPeople];
+          render();
+        });
+      });
+    }
+
+    function buildMatrixHtml(activePeople = state.activePeople) {
+      const orderedRows = getOrderedRows(activePeople);
+      const visiblePeople = getVisiblePeople(activePeople, orderedRows);
+      const categoryGroups = assignThemesToGroups(groupRowsByCategory(orderedRows));
+      const personColumnWidth = getPersonColumnWidth(visiblePeople);
+      const activeCellBorders = getActiveCellBorders(orderedRows, visiblePeople, activePeople);
+
+      return `
+        <table style="--person-col-width: ${personColumnWidth}px;">
+          <thead>
+            <tr>
+              <th class="category-col">Catagory</th>
+              <th class="task-col">Task</th>
+              ${visiblePeople.map(person => `
+                <th class="person-col">
+                  <button class="person-button ${activePeople.includes(person) ? "active" : ""}" type="button" data-header-person="${escapeHtml(person)}">
+                    ${escapeHtml(person)}
+                  </button>
+                </th>
+              `).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${categoryGroups.map(group => renderCategoryGroup(group, visiblePeople, activeCellBorders, activePeople)).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function getOrderedRows(activePeople = state.activePeople) {
+      let rows = [...state.rows];
+
+      if (state.taskSearch) {
+        rows = rows.filter(row => row.task.toLowerCase().includes(state.taskSearch));
+      }
+
+      if (state.activeCategories.length > 0) {
+        rows = rows.filter(row => state.activeCategories.includes(getCategoryLabel(row)));
+      }
+
+      if (activePeople.length > 0) {
+        rows = rows.filter(row => hasSelectedAssignment(row, activePeople));
+      }
+
+      return rows.sort((a, b) =>
+        getCategoryLabel(a).localeCompare(getCategoryLabel(b)) || a.task.localeCompare(b.task)
+      );
+    }
+
+    function getVisiblePeople(activePeople = state.activePeople, relevantRows = getOrderedRows(activePeople)) {
+
+      const hasNonPersonFiltering = state.taskSearch || state.activeCategories.length > 0;
+
+      if (activePeople.length === 0 && !hasNonPersonFiltering) {
+        return state.people;
+      }
+
+      const overlappingPeople = state.people.filter(person =>
+        relevantRows.some(row => row.assignments[person])
+      );
+
+      if (activePeople.length === 0) {
+        return overlappingPeople;
+      }
+
+      return [
+        ...activePeople.filter(person => overlappingPeople.includes(person)),
+        ...overlappingPeople.filter(person => !activePeople.includes(person))
+      ];
+    }
+
+    function hasSelectedAssignment(row, activePeople = state.activePeople) {
+      return activePeople.some(person => row.assignments[person]);
+    }
+
+    function getPersonColumnWidth(people) {
+      const longest = people.reduce((max, person) => Math.max(max, person.length), 0);
+      return Math.max(92, Math.min(160, Math.round(longest * 9 + 28)));
+    }
+
+    function getCategoryLabel(row) {
+      return row.category || "Uncategorized";
+    }
+
+    function groupRowsByCategory(rows) {
+      return rows.reduce((groups, row) => {
+        const category = getCategoryLabel(row);
+        const current = groups[groups.length - 1];
+
+        if (!current || current.category !== category) {
+          groups.push({ category, rows: [row] });
+        } else {
+          current.rows.push(row);
+        }
+
+        return groups;
+      }, []);
+    }
+
+    function getThemePalette() {
+      return [
+        { bg: "#D99A6C", cell: "rgba(217, 154, 108, 0.26)", task: "rgb(244, 232, 222)", border: "rgba(217, 154, 108, 0.3)" },
+        { bg: "#E6C79C", cell: "rgba(230, 199, 156, 0.28)", task: "rgb(247, 241, 231)", border: "rgba(230, 199, 156, 0.3)" },
+        { bg: "#D98C7A", cell: "rgba(217, 140, 122, 0.26)", task: "rgb(244, 229, 225)", border: "rgba(217, 140, 122, 0.3)" },
+        { bg: "#A9C5D3", cell: "rgba(169, 197, 211, 0.28)", task: "rgb(230, 239, 244)", border: "rgba(169, 197, 211, 0.3)" },
+        { bg: "#B7A6C9", cell: "rgba(183, 166, 201, 0.28)", task: "rgb(239, 235, 244)", border: "rgba(183, 166, 201, 0.3)" }
+      ];
+    }
+
+    function getCategoryHash(category) {
+      let hash = 0;
+
+      for (let i = 0; i < category.length; i += 1) {
+        hash = ((hash << 5) - hash) + category.charCodeAt(i);
+        hash |= 0;
+      }
+
+      return Math.abs(hash);
+    }
+
+    function assignThemesToGroups(groups) {
+      const palette = getThemePalette();
+      let previousIndex = -1;
+
+      return groups.map(group => {
+        const preferredIndex = getCategoryHash(group.category) % palette.length;
+        let themeIndex = preferredIndex;
+
+        if (themeIndex === previousIndex) {
+          themeIndex = (preferredIndex + 1) % palette.length;
+        }
+
+        previousIndex = themeIndex;
+        return { ...group, theme: palette[themeIndex] };
+      });
+    }
+
+    function getActiveCellBorders(rows, visiblePeople, activePeople = state.activePeople) {
+      const borders = new Map();
+
+      activePeople.forEach(person => {
+        if (!visiblePeople.includes(person)) return;
+
+        let segmentStart = null;
+
+        rows.forEach((row, index) => {
+          const activeHere = !!row.assignments[person];
+          const nextActive = index < rows.length - 1 ? !!rows[index + 1].assignments[person] : false;
+
+          if (activeHere && segmentStart === null) {
+            segmentStart = index;
+          }
+
+          if (activeHere && !nextActive) {
+            const segmentEnd = index;
+            for (let i = segmentStart; i <= segmentEnd; i += 1) {
+              const key = `${rows[i].id}__${person}`;
+              borders.set(key, {
+                top: i === segmentStart,
+                bottom: i === segmentEnd
+              });
+            }
+            segmentStart = null;
+          }
+        });
+      });
+
+      return borders;
+    }
+
+    function renderCategoryGroup(group, visiblePeople, activeCellBorders, activePeople = state.activePeople) {
+      return group.rows.map((row, index) =>
+        renderRow(row, visiblePeople, group, index, group.theme, activeCellBorders, activePeople, {
+          isGroupStart: index === 0,
+          isGroupEnd: index === group.rows.length - 1
+        })
+      ).join("");
+    }
+
+    function renderRow(row, visiblePeople, group, groupIndex, theme, activeCellBorders, activePeople = state.activePeople, groupMeta = {}) {
+      const rowClasses = [activePeople.length > 0 ? "row-match" : ""];
+      if (groupMeta.isGroupStart) rowClasses.push("category-start");
+      if (groupMeta.isGroupEnd) rowClasses.push("category-end");
+      const isSupervision = /supervis/i.test(row.type) || /supervis/i.test(row.category) || /supervis/i.test(row.notes);
+      const normalizedGroup = getCategoryLabel(row).trim().toLowerCase();
+      const showTypeTag = row.type && row.type.trim().toLowerCase() !== normalizedGroup;
+      const categoryClasses = ["category-cell"];
+      if (group.rows.length === 1) categoryClasses.push("category-tighter");
+      else if (group.rows.length === 2) categoryClasses.push("category-tight");
+      if (group.category.length >= 11) categoryClasses.push("category-long");
+      const categoryCell = groupIndex === 0 ? `
+        <td class="${categoryClasses.join(" ")}" rowspan="${group.rows.length}" style="--category-bg: ${theme.task}; --category-border: ${theme.border};">
+          <span class="category-rotated">${escapeHtml(group.category)}</span>
+        </td>
+      ` : "";
+
+      return `
+        <tr class="${rowClasses.filter(Boolean).join(" ")}" style="--category-cell-bg: ${theme.cell}; --category-task-bg: ${theme.task}; --category-border: ${theme.border};">
+          ${categoryCell}
+          <td class="task-cell">
+            <div class="task-name">${escapeHtml(row.task)}</div>
+            <div class="task-meta">
+              ${showTypeTag ? `<span class="meta-tag ${isSupervision ? "supervision" : ""}">${escapeHtml(row.type)}</span>` : ""}
+              ${row.notes ? `<span class="meta-tag">${escapeHtml(row.notes)}</span>` : ""}
+            </div>
+          </td>
+          ${visiblePeople.map(person => {
+            const assigned = row.assignments[person];
+            const isActivePerson = activePeople.includes(person);
+            const borderMeta = activeCellBorders.get(`${row.id}__${person}`);
+            const classes = [
+              "cell",
+              assigned ? "is-owned" : "",
+              assigned && isActivePerson ? "is-active-person" : "",
+              assigned && isActivePerson && borderMeta?.top ? "active-block-top" : "",
+              assigned && isActivePerson && borderMeta?.bottom ? "active-block-bottom" : ""
+            ].filter(Boolean).join(" ");
+
+            return `<td class="${classes}">${assigned ? '<span class="mark" aria-hidden="true"></span>' : ""}</td>`;
+          }).join("")}
+        </tr>
+      `;
+    }
+
+    function renderStatus(message) {
+      syncStatusEl.textContent = message;
+    }
+
+    function buildExportMatrixHtml(matrixHtml) {
+      const exportMatrix = document.createElement("div");
+      exportMatrix.innerHTML = matrixHtml;
+      exportMatrix.querySelectorAll("[data-header-person]").forEach(button => {
+        const label = document.createElement("span");
+        label.className = `person-button ${button.classList.contains("active") ? "active" : ""}`;
+        label.textContent = button.textContent.trim();
+        button.replaceWith(label);
+      });
+      return exportMatrix.innerHTML;
+    }
+
+    function buildExportSummaryHtml({ peopleLabel, categoryLabel, searchLabel, exportStamp }) {
+      return `
+        <div class="export-summary">
+          <div class="summary-item">
+            <span class="summary-label">People</span>
+            <span class="summary-value">${escapeHtml(peopleLabel)}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Category</span>
+            <span class="summary-value">${escapeHtml(categoryLabel)}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Task Search</span>
+            <span class="summary-value">${escapeHtml(searchLabel)}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Exported</span>
+            <span class="summary-value">${escapeHtml(exportStamp)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function getExportStyles() {
+      return `
+            @page {
+              size: landscape;
+              margin: 0.45in;
+            }
+            :root {
+              --ink: #1f2a22;
+              --muted: #667468;
+              --line: rgba(95, 124, 104, 0.14);
+              --panel-strong: #fffdf9;
+              --paper: #f8f6f2;
+              --highlight: #dcebdc;
+            }
+            * {
+              box-sizing: border-box;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+            body {
+              font-family: "Helvetica Neue", Arial, sans-serif;
+              margin: 0;
+              color: var(--ink);
+              background: #fff;
+            }
+            .export-wrap {
+              display: grid;
+              gap: 10px;
+            }
+            .export-section {
+              display: grid;
+              gap: 10px;
+            }
+            .export-section + .export-section {
+              break-before: page;
+              page-break-before: always;
+            }
+            h1 {
+              margin: 0;
+              font-size: 20px;
+              line-height: 1.05;
+            }
+            p {
+              margin: 0;
+              color: var(--muted);
+              font-size: 11px;
+            }
+            .export-head {
+              display: grid;
+              gap: 5px;
+              padding-bottom: 8px;
+              border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+              break-inside: avoid;
+              page-break-inside: avoid;
+            }
+            .export-summary {
+              display: grid;
+              grid-template-columns: repeat(4, minmax(0, 1fr));
+              gap: 6px;
+            }
+            .summary-item {
+              display: grid;
+              gap: 3px;
+              padding: 6px 8px;
+              border: 1px solid rgba(0, 0, 0, 0.12);
+              border-radius: 6px;
+              background: var(--paper);
+            }
+            .summary-label {
+              font-size: 9px;
+              font-weight: 700;
+              letter-spacing: 0.05em;
+              text-transform: uppercase;
+              color: var(--muted);
+            }
+            .summary-value {
+              font-size: 10px;
+              font-weight: 600;
+              line-height: 1.25;
+              word-break: break-word;
+            }
+            .matrix-shell {
+              overflow: visible;
+              border: 1px solid rgba(0, 0, 0, 0.18);
+              background: var(--panel-strong);
+            }
+            table {
+              width: 100%;
+              border-collapse: separate;
+              border-spacing: 0;
+              font-size: 10px;
+            }
+            thead {
+              display: table-header-group;
+            }
+            tfoot {
+              display: table-footer-group;
+            }
+            tbody {
+              display: table-row-group;
+            }
+            thead th {
+              background: #fdf9f1 !important;
+              color: var(--ink);
+              font-weight: 700;
+              border-top: 1px solid rgba(0, 0, 0, 0.18);
+              position: static !important;
+              break-inside: avoid;
+              page-break-inside: avoid;
+            }
+            th, td {
+              padding: 6px 6px;
+              border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+              border-right: 1px solid rgba(0, 0, 0, 0.08);
+              vertical-align: middle;
+            }
+            tr {
+              break-inside: avoid;
+              page-break-inside: avoid;
+            }
+            th.category-col {
+              width: 62px;
+              min-width: 62px;
+              background: #fffaf2 !important;
+              border-left: 1px solid rgba(0, 0, 0, 0.18);
+            }
+            th.task-col {
+              min-width: 170px;
+              text-align: left;
+              background: #fffaf2 !important;
+            }
+            th.person-col {
+              min-width: 58px;
+              text-align: center;
+              font-size: 9px;
+              color: var(--muted);
+              font-weight: 800;
+            }
+            .person-button {
+              width: auto;
+              padding: 0;
+              margin: 0;
+              border: 0;
+              background: transparent !important;
+              box-shadow: none !important;
+              appearance: none;
+              -webkit-appearance: none;
+              color: inherit;
+              font: inherit;
+              font-weight: 700;
+            }
+            .person-button.active {
+              color: #000;
+              font-weight: 800;
+            }
+            .task-name {
+              font-size: 10.5px;
+              font-weight: 700;
+              line-height: 1.2;
+            }
+            .task-meta {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 3px;
+              margin-top: 3px;
+              color: var(--muted);
+              font-size: 8.5px;
+            }
+            .meta-tag {
+              display: inline-flex;
+              align-items: center;
+              padding: 2px 5px;
+              border-radius: 999px;
+              background: rgba(96, 122, 103, 0.08) !important;
+              border: 1px solid rgba(96, 122, 103, 0.1);
+            }
+            .meta-tag.supervision {
+              background: rgba(196, 148, 62, 0.14) !important;
+              border-color: rgba(196, 148, 62, 0.24);
+              color: #805d19;
+            }
+            .category-cell,
+            .task-cell,
+            .cell {
+              background: #fff !important;
+              border-color: rgba(0, 0, 0, 0.08) !important;
+            }
+            .category-cell {
+              min-width: 62px;
+              width: 62px;
+              padding: 0;
+              background: #fff !important;
+              text-align: center;
+              position: relative;
+              overflow: hidden;
+              border-left: 1px solid #000 !important;
+              border-top: 1px solid #000 !important;
+              border-bottom: 1px solid #000 !important;
+              break-inside: avoid;
+              page-break-inside: avoid;
+            }
+            .category-rotated {
+              position: absolute;
+              inset: 0;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 8px 0;
+              font-size: 12px;
+              font-weight: 800;
+              color: #17211d;
+              writing-mode: vertical-rl;
+              transform: rotate(180deg);
+            }
+            .category-cell.category-tight .category-rotated {
+              font-size: 10px;
+            }
+            .category-cell.category-tighter .category-rotated {
+              font-size: 9px;
+              writing-mode: horizontal-tb;
+              transform: none;
+            }
+            .category-cell.category-long .category-rotated {
+              font-size: 9px;
+            }
+            .task-cell {
+              background: #fff !important;
+            }
+            .cell {
+              text-align: center;
+            }
+            .cell.is-owned {
+              background: #fff !important;
+            }
+            .cell.is-active-person {
+              background: var(--highlight) !important;
+              box-shadow: none !important;
+            }
+            tbody tr.category-start td {
+              border-top: 1px solid #000 !important;
+            }
+            tbody tr.category-end td {
+              border-bottom: 1px solid #000 !important;
+            }
+            tbody tr td:nth-child(2) {
+              border-right: 1px solid rgba(0, 0, 0, 0.16) !important;
+            }
+            tbody tr td:last-child {
+              border-right: 1px solid #000 !important;
+            }
+            .mark {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              width: 14px;
+              height: 14px;
+              border-radius: 999px;
+              background: #000 !important;
+              color: transparent;
+              font-size: 0;
+              line-height: 1;
+            }
+            .cell.is-active-person .mark {
+              background: #000 !important;
+            }
+            .legend-note {
+              font-size: 9px;
+              color: var(--muted);
+            }
+            @media print {
+              .export-wrap {
+                gap: 8px;
+              }
+              thead {
+                display: table-header-group;
+              }
+              tr,
+              td,
+              th,
+              .category-cell,
+              .summary-item,
+              .export-head {
+                break-inside: avoid;
+                page-break-inside: avoid;
+              }
+            }
+      `;
+    }
+
+    function openPdfDocument(sectionsHtml) {
+      const printWindow = window.open("", "_blank", "width=1200,height=900");
+      if (!printWindow) return null;
+
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Camp Towanda - Leadership Responsibilities</title>
+          <style>
+${getExportStyles()}
+          </style>
+        </head>
+        <body>
+          <div class="export-wrap">${sectionsHtml}</div>
+        </body>
+        </html>
+      `);
+      printWindow.document.close();
+      return printWindow;
+    }
+
+    function exportCurrentMatrixPdf() {
+      const matrixHtml = buildExportMatrixHtml(matrixMountEl.innerHTML);
+      if (!matrixHtml || state.error) return;
+
+      const selectedPeopleLabel = state.activePeople.length > 0 ? state.activePeople.join(", ") : "All people";
+      const selectedCategoryLabel = state.activeCategories.length > 0 ? state.activeCategories.join(", ") : "All categories";
+      const searchLabel = state.taskSearch ? state.taskSearch : "None";
+      const exportStamp = new Date().toLocaleString();
+      const summaryHtml = buildExportSummaryHtml({
+        peopleLabel: selectedPeopleLabel,
+        categoryLabel: selectedCategoryLabel,
+        searchLabel,
+        exportStamp
+      });
+
+      const printWindow = openPdfDocument(`
+        <section class="export-section">
+          <div class="export-head">
+            <h1>Camp Towanda - Leadership Responsibilities</h1>
+            <p>Filtered leadership responsibility matrix prepared for print.</p>
+            ${summaryHtml}
+            <div class="legend-note">Black circles mark assigned ownership. Light green cells show the selected people in the current view.</div>
+          </div>
+          <div class="matrix-shell">${matrixHtml}</div>
+        </section>
+      `);
+      if (!printWindow) return;
+
+      printWindow.focus();
+      printWindow.print();
+    }
+
+    function exportAllPeoplePdf() {
+      if (state.error || !state.rows.length || !state.people.length) return;
+
+      const selectedCategoryLabel = state.activeCategories.length > 0 ? state.activeCategories.join(", ") : "All categories";
+      const searchLabel = state.taskSearch ? state.taskSearch : "None";
+      const exportStamp = new Date().toLocaleString();
+
+      const sectionsHtml = state.people.map(person => {
+        const matrixHtml = buildExportMatrixHtml(buildMatrixHtml([person]));
+        const summaryHtml = buildExportSummaryHtml({
+          peopleLabel: person,
+          categoryLabel: selectedCategoryLabel,
+          searchLabel,
+          exportStamp
+        });
+
+        return `
+          <section class="export-section">
+            <div class="export-head">
+              <h1>Camp Towanda - Leadership Responsibilities</h1>
+              <p>${escapeHtml(person)} filtered leadership responsibility matrix.</p>
+              ${summaryHtml}
+              <div class="legend-note">Black circles mark assigned ownership. Light green cells show ${escapeHtml(person)} as the selected person.</div>
+            </div>
+            <div class="matrix-shell">${matrixHtml}</div>
+          </section>
+        `;
+      }).join("");
+
+      const printWindow = openPdfDocument(sectionsHtml);
+      if (!printWindow) return;
+
+      printWindow.focus();
+      printWindow.print();
+    }
+
+    function renderTimestamp() {
+      if (!state.lastUpdatedAt) {
+        lastUpdatedEl.textContent = "Not synced yet";
+        return;
+      }
+
+      lastUpdatedEl.textContent = `Last updated ${state.lastUpdatedAt.toLocaleString()}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    render();
+    loadSheetData();
+    window.setInterval(() => loadSheetData(false), MATRIX_CONFIG.refreshMs);
+  </script>
+</body>
+</html>
